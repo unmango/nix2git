@@ -19,7 +19,7 @@ The canonical remote is `git@github.com:unmango/nix2git.git`, so CI lives in
 
 ## Commands
 
-`nix flake check` is the whole test suite, and the only thing CI runs. The `Makefile` wraps it.
+`nix flake check` is the whole test suite, and what Hercules CI builds. The `Makefile` wraps it.
 
 ```
 make check     # nix flake check
@@ -39,7 +39,7 @@ modules/home-manager.nix  home-manager module, `nix2git.*`
 modules/flake.nix         flake-parts module, `perSystem.nix2git.*`
 checks/                   flake-parts module holding the test suite
 flake.nix                 inputs and outputs only
-.github/workflows/ci.yml  CI, a single `nix flake check` job
+.github/workflows/ci.yml  CI, unmango/ci's `nix-ci.yml` behind a `required` job
 ```
 
 `lib/default.nix` owns the one piece of real logic: `mkInitScript` turns a set of repository
